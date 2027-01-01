@@ -11,4 +11,5 @@ COPY --from=build /app/target/*.jar app.jar
 USER 1000
 EXPOSE 8080
 # created_at usa o fuso da JVM
-ENTRYPOINT ["java", "-Duser.timezone=America/Sao_Paulo", "-jar", "app.jar"]
+# Opções para caber em 512 MB e iniciar mais rápido com pouca CPU
+ENTRYPOINT ["java", "-XX:+UseSerialGC", "-XX:TieredStopAtLevel=1", "-XX:MaxRAMPercentage=40", "-Xss512k", "-Duser.timezone=America/Sao_Paulo", "-jar", "app.jar"]

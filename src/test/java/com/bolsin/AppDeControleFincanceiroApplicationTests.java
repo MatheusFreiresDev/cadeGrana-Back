@@ -81,6 +81,15 @@ class AppDeControleFincanceiroApplicationTests {
 	}
 
 	@Test
+	void muitasSenhasErradasRetornam429() {
+		String corpo = "{\"email\":\"" + UUID.randomUUID() + "@teste.com\",\"senha\":\"errada123\"}";
+		for (int i = 0; i < 10; i++) {
+			assertThat(chamar("POST", "/auth/login", corpo, null).statusCode()).isEqualTo(401);
+		}
+		assertThat(chamar("POST", "/auth/login", corpo, null).statusCode()).isEqualTo(429);
+	}
+
+	@Test
 	void recursoDeOutroUsuarioRetorna404() {
 		int conta = criarConta();
 		int ocorrencia = ocorrenciaPendente();

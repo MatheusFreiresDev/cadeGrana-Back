@@ -10,6 +10,7 @@ import com.bolsin.exception.CredenciaisInvalidasException;
 import com.bolsin.exception.RecursoNaoEncontradoException;
 import com.bolsin.exception.RegraDeNegocioException;
 import com.bolsin.repository.UserRepository;
+import com.bolsin.security.LimiteLogin;
 import com.bolsin.security.TokenService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -27,6 +28,7 @@ public class UserService {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
     private final TokenService tokenService;
+    private final LimiteLogin limiteLogin;
 
     @Transactional
     public UserResponseDTO cadastrar(RegisterRequestDTO dto) {
@@ -48,9 +50,12 @@ public class UserService {
 
     @Transactional(readOnly = true)
     public TokenResponseDTO login(LoginRequestDTO dto) {
-        User user = userRepository.findByEmail(normalizar(dto.email()))
+        String email = normalizar(dto.email());
+        limiteLogin.tentar(email);
+        User user = userRepository.findByEmail(email)
                 .filter(u -> passwordEncoder.matches(dto.senha(), u.getSenha()))
                 .orElseThrow(() -> new CredenciaisInvalidasException("Email ou senha inválidos."));
+        limiteLogin.acertou(email);
         return new TokenResponseDTO(tokenService.gerar(user.getId()));
     }
 
