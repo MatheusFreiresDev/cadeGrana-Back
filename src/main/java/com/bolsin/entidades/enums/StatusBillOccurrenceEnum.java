@@ -1,6 +1,6 @@
 package com.bolsin.entidades.enums;
 
-public enum StatusBillOcurrence {
+public enum StatusBillOccurrenceEnum {
     PENDENTE,
     PAGA
 }

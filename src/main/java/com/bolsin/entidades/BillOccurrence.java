@@ -1,11 +1,12 @@
 package com.bolsin.entidades;
 
-import com.bolsin.entidades.enums.StatusBillOcurrence;
+import com.bolsin.entidades.enums.StatusBillOccurrenceEnum;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.hibernate.annotations.CreationTimestamp;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -28,10 +29,9 @@ public class BillOccurrence {
     private BigDecimal amount;
     private LocalDate dueDate;
     @Enumerated(EnumType.STRING)
-    private StatusBillOcurrence status;
+    private StatusBillOccurrenceEnum status;
     private LocalDateTime paidAt;
+    @CreationTimestamp
     private LocalDateTime createdAt;
-    @OneToOne(mappedBy = "billOccurrence", fetch = FetchType.LAZY)
-    private Expense expense;
 
 }

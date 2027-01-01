@@ -7,6 +7,8 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.hibernate.annotations.CreationTimestamp;
+
 import java.time.LocalDateTime;
 
 @Entity
@@ -33,5 +35,6 @@ public class FinancialAnalysis {
     @Enumerated(value = EnumType.STRING)
     private SeverityEnum severity;
     private String insight;
+    @CreationTimestamp
     private LocalDateTime createdAt;
 }
