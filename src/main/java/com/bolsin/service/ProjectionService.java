@@ -54,10 +54,13 @@ public class ProjectionService {
         return totais;
     }
 
-    /** Contas ficam de fora: já entram pelo valor exato, pagas ou pendentes. Sem histórico, usa o ritmo do mês atual. */
+    /** Contas ficam de fora: já entram pelo valor exato, pagas ou pendentes. Sem histórico não estima: uma compra grande no dia 1 viraria 30. */
     private BigDecimal gastoVariavelRestante(Long userId, LocalDate hoje, YearMonth mes, int mesesDeHistorico) {
+        if (mesesDeHistorico == 0) {
+            return BigDecimal.ZERO;
+        }
         LocalDate inicio = mes.minusMonths(mesesDeHistorico).atDay(1);
-        LocalDate fim = mesesDeHistorico == 0 ? hoje : mes.atDay(1).minusDays(1);
+        LocalDate fim = mes.atDay(1).minusDays(1);
         long diasObservados = ChronoUnit.DAYS.between(inicio, fim) + 1;
         long diasRestantes = mes.lengthOfMonth() - hoje.getDayOfMonth();
         return expenseRepository.somarSemContas(userId, inicio, fim)

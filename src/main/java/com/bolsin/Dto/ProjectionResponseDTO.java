@@ -13,7 +13,7 @@ public record ProjectionResponseDTO(
         BigDecimal mediaMensal,
         @Schema(description = "Último mês completo contra a média dos anteriores. Nulo com menos de 2 meses de histórico")
         TendenciaEnum tendencia,
-        @Schema(description = "Gasto atual + contas pendentes + gasto do dia a dia estimado até o fim do mês")
+        @Schema(description = "Gasto atual + contas pendentes + gasto do dia a dia estimado até o fim do mês (só com histórico)")
         BigDecimal previsaoFechamento,
         @Schema(description = "renda - previsaoFechamento")
         BigDecimal saldoPrevisto

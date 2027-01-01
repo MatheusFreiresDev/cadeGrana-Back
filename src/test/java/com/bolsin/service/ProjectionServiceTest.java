@@ -64,13 +64,11 @@ class ProjectionServiceTest {
     }
 
     @Test
-    void semHistoricoUsaORitmoDoMesAtual() {
-        when(expenses.somarSemContas(1L, LocalDate.of(2027, 4, 1), LocalDate.of(2027, 4, 11))).thenReturn(n("110"));
-
+    void semHistoricoSomaSoGastoEPendente() {
         ProjectionResponseDTO p = service.projetar(1L);
 
         assertThat(p.mediaMensal()).isNull();
-        assertThat(p.previsaoFechamento()).isEqualByComparingTo("890");
+        assertThat(p.previsaoFechamento()).isEqualByComparingTo("700");
     }
 
     private void gastoDoMes(int mes, String total) {
