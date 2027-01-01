@@ -6,11 +6,13 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.hibernate.annotations.CreationTimestamp;
+
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
-import java.util.List;
 
 @Entity
+@Table(name = "users")
 @Getter
 @Setter
 @NoArgsConstructor
@@ -24,7 +26,9 @@ public class User {
     private String senha;
     @Column(precision = 15, scale = 2)
     private BigDecimal renda;
+    private Integer diasAntecedencia = 3;
     @Column(name = "created_at")
+    @CreationTimestamp
     private LocalDateTime createdAt;
 
 

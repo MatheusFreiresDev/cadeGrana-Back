@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: app-de-controle-fincanceiro
+  config:
+    import: optional:file:.env[.properties]
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  autoconfigure:
+    # O login é por JWT; sem isto o Spring cria um usuário padrão e loga a senha
+    exclude: org.springframework.boot.security.autoconfigure.UserDetailsServiceAutoConfiguration
+
+jwt:
+  secret: ${JWT_SECRET}
+
+cors:
+  origins: ${CORS_ORIGINS:}
+
+resumo-ia:
+  api-key: ${RESUMO_IA_API_KEY:}

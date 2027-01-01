@@ -3,12 +3,12 @@ package com.bolsin.entidades;
 import com.bolsin.entidades.enums.PeriodicidadeEnum;
 import com.bolsin.entidades.enums.StatusBillEnum;
 import jakarta.persistence.*;
-import jakarta.validation.constraints.Max;
-import jakarta.validation.constraints.Min;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -28,8 +28,6 @@ public class Bill {
     @JoinColumn(name = "category_id")
     @ManyToOne(fetch = FetchType.LAZY)
     private Category category;
-    @Min(1)
-    @Max(31)
     private Integer diaVencimento;
     @Enumerated(value = EnumType.STRING)
     private PeriodicidadeEnum periodicidade;
@@ -38,7 +36,9 @@ public class Bill {
     @JoinColumn(name = "user_id")
     @ManyToOne(fetch = FetchType.LAZY)
     private User user;
+    @CreationTimestamp
     private LocalDateTime createdAt;
+    @UpdateTimestamp
     private LocalDateTime updatedAt;
 
 }

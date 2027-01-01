@@ -1,0 +1,7 @@
+# Valores só dos testes; o banco vem do Testcontainers
+DB_URL: unused
+DB_USERNAME: unused
+DB_PASSWORD: unused
+JWT_SECRET: segredo-usado-somente-nos-testes-123456
+cors.origins: http://front.test
+resumo-ia.api-key: ""
